@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:People.Models"
+             x:Class="People.MainPage" >
+
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="btnColor">Gray</Color>
+            <Color x:Key="bgColor">DarkGray</Color>
+            
+            
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+       <!-- Изменил отступы и цвета -->
+    <Grid Padding="10" RowSpacing="10" ColumnSpacing="5"
+          RowDefinitions="Auto,Auto,Auto,Auto,*" BackgroundColor="{DynamicResource bgColor}">
+
+        <Entry x:Name="newPerson"
+           Placeholder="Введите имя" />
+
+        <Button Text="Добавить человека"
+            Grid.Row="1"
+            Clicked="OnNewButtonClicked" 
+                Background="{DynamicResource btnColor}"/>
+
+        <Label x:Name="statusMessage"
+           TextColor="{StaticResource DarkGray}"
+           Grid.Row="2" />
+
+        <Button Text="Получить всех людей"
+            Grid.Row="3"
+            Clicked="OnGetButtonClicked" 
+                Background="{DynamicResource btnColor}"/>
+
+        <CollectionView x:Name="peopleList" Grid.Row="4">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Person">
+                    <Grid ColumnDefinitions="*,2*">
+                        <Label Text="{Binding Id}" TextColor="{StaticResource MidGray}"/>
+                        <Label Grid.Column="1" Text="{Binding Name}" TextColor="{StaticResource MidGray}"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="End" Spacing="100" Grid.Row="4" Grid.ColumnSpan="2">
+            <Button Clicked="OnLight" Text="Светлая" TextColor="LightGray" 
+            BackgroundColor="{DynamicResource btnColor}"/>
+            <Button Clicked="OnDark"  Text="Темная"  TextColor="LightGray" 
+            BackgroundColor="{DynamicResource btnColor}"/>
+        </HorizontalStackLayout>
+
+    </Grid>
+
+</ContentPage>
